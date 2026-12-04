@@ -1,4 +1,4 @@
-# 📄 InDoc — End-to-End AI-Powered PDF Summarizer SaaS
+# 📄 InDoc (SumoDoc) — End-to-End AI-Powered PDF Summarizer SaaS
 
 > **Transform dense, lengthy PDF documents into bite-sized, structured, viral-style summaries with dual-engine AI resilience, interactive card viewers, Stripe subscription tiers, and serverless scalability.**
 
@@ -6,26 +6,57 @@
 
 ## 📑 Table of Contents
 
-- [1. Executive Summary & Overview](#1-executive-summary--overview)
-- [2. System Architecture & Data Flow](#2-system-architecture--data-flow)
-- [3. Technology Stack](#3-technology-stack)
-- [4. Core Features](#4-core-features)
-- [5. AI Pipeline & Dual-LLM Resilience](#5-ai-pipeline--dual-llm-resilience)
-- [6. Database Architecture & Schema](#6-database-architecture--schema)
-- [7. Authentication & Security Flow](#7-authentication--security-flow)
-- [8. File Ingestion & Processing Pipeline](#8-file-ingestion--processing-pipeline)
-- [9. Payments, Subscriptions & Limits](#9-payments-subscriptions--limits)
-- [10. Project Directory & Module Tour](#10-project-directory--module-tour)
-- [11. Environment Variables Specification](#11-environment-variables-specification)
-- [12. Step-by-Step Installation & Local Setup](#12-step-by-step-installation--local-setup)
-- [13. API & Server Actions Reference](#13-api--server-actions-reference)
-- [14. Production Deployment Guide](#14-production-deployment-guide)
+- [📄 InDoc (SumoDoc) — End-to-End AI-Powered PDF Summarizer SaaS](#-indoc-sumodoc--end-to-end-ai-powered-pdf-summarizer-saas)
+  - [📑 Table of Contents](#-table-of-contents)
+  - [1. Executive Summary \& Overview](#1-executive-summary--overview)
+  - [2. System Architecture \& Data Flow](#2-system-architecture--data-flow)
+  - [3. Technology Stack](#3-technology-stack)
+    - [Frontend \& Application Framework](#frontend--application-framework)
+    - [AI \& Language Models](#ai--language-models)
+    - [Data \& Cloud Storage](#data--cloud-storage)
+    - [Authentication \& Billing](#authentication--billing)
+  - [4. Core Features](#4-core-features)
+    - [1. High-Performance PDF Summarization](#1-high-performance-pdf-summarization)
+    - [2. Dual-Engine AI Fallback System](#2-dual-engine-ai-fallback-system)
+    - [3. Interactive Reading Experience](#3-interactive-reading-experience)
+    - [4. Upload Limit Management \& Subscriptions](#4-upload-limit-management--subscriptions)
+    - [5. Webhook-Synchronized Subscriptions](#5-webhook-synchronized-subscriptions)
+  - [5. AI Pipeline \& Dual-LLM Resilience](#5-ai-pipeline--dual-llm-resilience)
+    - [Prompt Engineering (`utils/prompts.ts`)](#prompt-engineering-utilspromptsts)
+  - [6. Database Architecture \& Schema](#6-database-architecture--schema)
+    - [Tables](#tables)
+      - [1. `users`](#1-users)
+      - [2. `pdf_summaries`](#2-pdf_summaries)
+      - [3. `payments`](#3-payments)
+      - [Triggers](#triggers)
+  - [7. Authentication \& Security Flow](#7-authentication--security-flow)
+  - [8. File Ingestion \& Processing Pipeline](#8-file-ingestion--processing-pipeline)
+  - [9. Payments, Subscriptions \& Limits](#9-payments-subscriptions--limits)
+    - [Stripe Webhook Handler (`app/api/payments/route.ts`)](#stripe-webhook-handler-appapipaymentsroutets)
+  - [10. Project Directory \& Module Tour](#10-project-directory--module-tour)
+  - [11. Environment Variables Specification](#11-environment-variables-specification)
+  - [12. Step-by-Step Installation \& Local Setup](#12-step-by-step-installation--local-setup)
+    - [Prerequisites](#prerequisites)
+    - [1. Clone the Repository](#1-clone-the-repository)
+    - [2. Install Dependencies](#2-install-dependencies)
+    - [3. Provision the Database](#3-provision-the-database)
+    - [4. Configure Authentication (Clerk)](#4-configure-authentication-clerk)
+    - [5. Configure UploadThing](#5-configure-uploadthing)
+    - [6. Set Up Stripe Webhooks (Local Testing)](#6-set-up-stripe-webhooks-local-testing)
+    - [7. Run the Development Server](#7-run-the-development-server)
+  - [13. API \& Server Actions Reference](#13-api--server-actions-reference)
+    - [Server Actions](#server-actions)
+    - [REST Endpoints](#rest-endpoints)
+  - [14. Production Deployment Guide](#14-production-deployment-guide)
+    - [Deploying to Vercel](#deploying-to-vercel)
+    - [Production Stripe Webhook Setup](#production-stripe-webhook-setup)
+  - [📜 License](#-license)
 
 ---
 
 ## 1. Executive Summary & Overview
 
-**In Doc** is a full-stack, production-grade Software-as-a-Service (SaaS) web application built to solve information overload. Reading 50+ page PDFs, academic papers, contracts, technical reports, or slides is time-consuming. 
+**InDoc** (also known as **SumoDoc**) is a full-stack, production-grade Software-as-a-Service (SaaS) web application built to solve information overload. Reading 50+ page PDFs, academic papers, contracts, technical reports, or slides is time-consuming. 
 
 InDoc allows users to:
 1. Upload PDF files securely up to **32MB**.
