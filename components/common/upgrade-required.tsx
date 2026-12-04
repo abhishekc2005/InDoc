@@ -3,10 +3,8 @@
 import { ArrowRight, Sparkles } from 'lucide-react';
 import BgGradient from './bg-gradient';
 import { Button } from '@/components/ui/button';
-import Link from 'next/link';
 import { MotionDiv, MotionH1, MotionP } from './motion-wrapper';
 import { containerVariants, itemVariants } from '@/utils/constants';
-import { delay } from 'motion/react';
 import { useUser } from '@clerk/nextjs';
 
 export default function UpgradeRequired() {

@@ -6,7 +6,7 @@
 
 ## 📑 Table of Contents
 
-- [📄 InDoc (SumoDoc) — End-to-End AI-Powered PDF Summarizer SaaS](#-indoc-sumodoc--end-to-end-ai-powered-pdf-summarizer-saas)
+- [📄 InDoc — End-to-End AI-Powered PDF Summarizer SaaS](#-indoc-end-to-end-ai-powered-pdf-summarizer-saas)
   - [📑 Table of Contents](#-table-of-contents)
   - [1. Executive Summary \& Overview](#1-executive-summary--overview)
   - [2. System Architecture \& Data Flow](#2-system-architecture--data-flow)
@@ -56,7 +56,7 @@
 
 ## 1. Executive Summary & Overview
 
-**In Doc** is a full-stack, production-grade Software-as-a-Service (SaaS) web application built to solve information overload. Reading 50+ page PDFs, academic papers, contracts, technical reports, or slides is time-consuming. 
+**InDoc** is a full-stack, production-grade Software-as-a-Service (SaaS) web application built to solve information overload. Reading 50+ page PDFs, academic papers, contracts, technical reports, or slides is time-consuming. 
 
 InDoc allows users to:
 1. Upload PDF files securely up to **32MB**.

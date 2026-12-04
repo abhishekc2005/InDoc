@@ -1,13 +1,11 @@
 import BgGradient from "@/components/common/bg-gradient";
 import { MotionDiv } from "@/components/common/motion-wrapper";
-import { Badge } from "@/components/ui/badge";
 import UploadForm from "@/components/upload/upload-form";
 import UploadHeader from "@/components/upload/upload-header";
 import UploadLimitDisplay from "@/components/upload/upload-limit-display";
 import { hasReachedUploadLimit } from "@/lib/user";
 import { containerVariants } from "@/utils/constants";
 import { currentUser } from "@clerk/nextjs/server";
-import { Sparkles } from "lucide-react";
 import { redirect } from "next/navigation";
 
 

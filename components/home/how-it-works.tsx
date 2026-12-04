@@ -1,7 +1,6 @@
 import { BrainCircuit, FileText, MoveRight } from "lucide-react";
 import { ReactNode } from "react";
 import { MotionDiv, MotionH2, MotionH3 } from "../common/motion-wrapper";
-import { itemVariants, listVariant } from "@/utils/constants";
 
 export default function HowItWorkSection() {
 
@@ -102,7 +101,7 @@ export default function HowItWorkSection() {
 }
 
 
-function StepItem({ icon, label, description }: any) {
+function StepItem({ icon, label, description }: { icon: ReactNode; label: string; description: string }) {
     return <div className="relative p-6 rounded-2xl bg-white/5 backdrop-blur-xs border border-white/10 hover:border-rose-500/50 transition-colors group w-full ">
 
         <div className="flex flex-col gap-4 h-ful">

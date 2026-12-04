@@ -53,4 +53,6 @@ const UploadFormInput = forwardRef<HTMLFormElement, UploadFormInputProps>(({ onS
 
 
 
+UploadFormInput.displayName = 'UploadFormInput';
+
 export default UploadFormInput

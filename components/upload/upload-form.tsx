@@ -7,7 +7,6 @@ import { generateReactHelpers } from '@uploadthing/react';
 import { OurFileRouter } from '@/app/api/uploadthing/core';
 import { toast } from 'sonner';
 import { generatePdfSummary, storePdfSummaryction } from '@/actions/upload-action';
-import { redirect } from 'next/dist/server/api-utils';
 import { useRouter } from 'next/navigation';
 
 const { useUploadThing } = generateReactHelpers<OurFileRouter>();
@@ -33,15 +32,15 @@ function UploadForm() {
   const router = useRouter();
 
   const { startUpload } = useUploadThing('pdfUploader', {
-    onClientUploadComplete: (res: any) => {
+    onClientUploadComplete: () => {
       toast("Uploaded Successfully")
     },
-    onUploadError: (err: any) => {
+    onUploadError: (err: Error) => {
       console.log("Error occurred while uploading", err);
       toast.error(err.message)
     },
-    onUploadBegin: (file: any) => {
-      toast.success("Uploading this  ", file)
+    onUploadBegin: (file: string) => {
+      toast.success(`Uploading ${file}`)
     },
   });
 
@@ -71,7 +70,7 @@ function UploadForm() {
       }
 
       // If validation passes, upload the file using UploadThing
-      let resp = await startUpload([file]);
+      const resp = await startUpload([file]);
 
       console.log("This is resp ", resp)
 
@@ -83,7 +82,7 @@ function UploadForm() {
 
       //parse teh pdf using lang chain
       const result = await generatePdfSummary(resp)
-      const { data = null, message = null } = result || {};
+      const { data = null } = result || {};
       if (data) {
         toast.success(`Uploading this: ${file.name}`)
         formRef.current?.reset();
@@ -91,7 +90,7 @@ function UploadForm() {
         console.log("This is data after parsign the data ", data)
 
         if (data) {
-          let storeResult: any;
+          let storeResult: { data?: { id?: string } | null } | undefined;
           toast("Saving PDF. Hold On")
           //save summary to db
 
@@ -107,14 +106,16 @@ function UploadForm() {
           toast.success("Summary Generated");
           formRef.current?.reset();
 
-          router.push(`/summaries/${storeResult.data.id}`);
+          if (storeResult?.data?.id) {
+            router.push(`/summaries/${storeResult.data.id}`);
+          }
 
         }
       }
 
       setIsloading(false)
 
-    } catch (error) {
+    } catch {
       setIsloading(false);
       console.error("Error occured")
       formRef.current?.reset();

@@ -49,7 +49,7 @@ export default function HeroSection() {
             <MotionDiv variants={itemVariants} whileHover={buttonVariants}>
                 <Button variant={'link'} className=" text-white mt-8 text-base sm:text-lg lg:text-xl rounded-full px-8 sm:px-10 lg:px-12 py-6 sm:py-7 lg:py-10 lg:mt-16 bg-linear-to-r from-slate-900 to-rose-500 hover:from-rose-500 hover:to-slate-900 hover:no-underline font-black shadow-lg transition-all duration-300">
                     <Link href='/#pricing' className="flex gap-2 items-center">
-                        <span>Try In Doc</span>
+                        <span>Try InDoc</span>
                         <ArrowRight className="animate-pulse" />
                     </Link>
                 </Button>

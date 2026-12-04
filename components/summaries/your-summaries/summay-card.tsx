@@ -1,4 +1,4 @@
-import { Delete, FileText } from "lucide-react";
+import { FileText } from "lucide-react";
 import { Card } from "../../ui/card";
 import DeleteButton from "./delete-button";
 import Link from "next/link";
@@ -6,10 +6,9 @@ import { cn } from "@/lib/utils";
 import { formatDistanceToNow } from "date-fns"
 import { formatFileNameToTitle } from "@/utils/format-utils";
 import { MotionDiv } from "@/components/common/motion-wrapper";
-import { easeOut } from "motion/react";
 import { itemVariants } from "@/utils/constants";
 
-const SummaryHeader = ({ fileUrl, title, createdAt }: { fileUrl: string, title: string, createdAt: string }) => {
+const SummaryHeader = ({ title, createdAt }: { fileUrl?: string; title: string; createdAt: string }) => {
     return <div className="flex items-center gap-2 sm:gap-4 ">
         <FileText className="w-6 h-6 sm:w-8 sm:h-8 text-rose-400 " />
 
@@ -33,7 +32,7 @@ const StatusBadge = ({ status }: { status: string }) => {
     );
 }
 
-export default function SummaryCard({ summary }: any) {
+export default function SummaryCard({ summary }: { summary: { id: string; original_fileURL?: string; title: string; created_at: string; summary_text: string; status: string } }) {
     return (
         <MotionDiv
             variants={itemVariants}

@@ -43,7 +43,7 @@ async function createOrUpdateUser({
     priceId,
     status
 }: {
-    sql: any;
+    sql: Awaited<ReturnType<typeof getDBConnection>>;
     email: string;
     fullName: string;
     customerId: string;
@@ -66,12 +66,12 @@ async function createOrUpdateUser({
 }
 
 
-async function createPayment({ sql, session, priceId, userEmail }: { sql: any, session: Stripe.Checkout.Session; priceId: string; userEmail: string }) {
+async function createPayment({ sql, session, priceId, userEmail }: { sql: Awaited<ReturnType<typeof getDBConnection>>, session: Stripe.Checkout.Session; priceId: string; userEmail: string }) {
 
 
     try {
 
-        const { amount_total, id, customer_email, status } = session
+        const { amount_total, id, status } = session
         await sql`INSERT INTO payments ( amount , status , stripe_payment_id , price_id , user_email) VALUES ( ${amount_total} , ${status}, ${id} ,${priceId} ,${userEmail} )`
     } catch (error) {
         console.error("Error creating payment", error)

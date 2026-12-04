@@ -1,11 +1,23 @@
-import { useId } from "react";
 import { getDBConnection } from "./db";
 
-export async function getSummaries(userId: string) {
+export interface PdfSummary {
+    id: string;
+    user_id: string;
+    original_file_url: string;
+    original_fileURL?: string;
+    summary_text: string;
+    status: string;
+    title: string;
+    file_name: string;
+    created_at: string;
+    updated_at: string;
+}
+
+export async function getSummaries(userId: string): Promise<PdfSummary[]> {
     const sql = await getDBConnection();
 
     const summaries = await sql`SELECT * from pdf_summaries where user_id = ${userId} ORDER By created_at DESC`;
-    return summaries
+    return summaries as PdfSummary[];
 }
 
 

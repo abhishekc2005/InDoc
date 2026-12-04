@@ -90,7 +90,7 @@ export default function PricingSection() {
 
             <div className="relative flex justify-center flex-col lg:flex-row items-center lg:items-stretch gap-8 ">
                 {
-                    pricing_plans.map((plan, idx) => (
+                    pricing_plans.map((plan) => (
                         <PricingCard key={plan.id} {...plan} />
                     ))
                 }

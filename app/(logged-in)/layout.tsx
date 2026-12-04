@@ -1,7 +1,7 @@
 
 import UpgradeRequired from "@/components/common/upgrade-required";
 import { hasActivePlan } from "@/lib/user";
-import { currentUser, User } from "@clerk/nextjs/server";
+import { currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 
 export default async function Layout({

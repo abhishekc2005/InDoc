@@ -35,7 +35,7 @@ const RegularPoint = ({ point, index }: { point: string; index: number }) => {
 
 }
 
-const ContentSection = ({ title, points }: { title: string; points: string[] }) => {
+const ContentSection = ({ points }: { title?: string; points: string[] }) => {
     return (
         <MotionDiv
             variants={containerVariants}
@@ -45,12 +45,12 @@ const ContentSection = ({ title, points }: { title: string; points: string[] }) 
             exit="exit"
             className="space-y-4">
             {points.map((point, index) => {
-                const { isNumbered, isMainPoint, hasEmoji, isEmpty } = parsePoint(point);
+                const { isMainPoint, hasEmoji } = parsePoint(point);
 
                 if (hasEmoji || isMainPoint) {
-                    return <EmojiPoint index={index} point={point} />
+                    return <EmojiPoint key={`point-${index}`} index={index} point={point} />
                 }
-                return <RegularPoint index={index} point={point} />;
+                return <RegularPoint key={`point-${index}`} index={index} point={point} />;
             })}
         </MotionDiv>
     )

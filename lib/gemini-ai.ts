@@ -22,10 +22,14 @@ export const generateSummaryFromGemini = async (pdfText: string) => {
             const text = response.text();
             if (!text) throw new Error("Empty response from Gemini API");
             return text;
-        } catch (err: any) {
-            if (err.status === 429 && attempt < 2) {
+        } catch (err: unknown) {
+            const error = err as {
+                status?: number;
+                errorDetails?: Array<{ "@type"?: string; retryDelay?: string }>;
+            };
+            if (error.status === 429 && attempt < 2) {
                 const retryDelaySec = parseInt(
-                    err?.errorDetails?.find((e: any) => e["@type"]?.includes("RetryInfo"))?.retryDelay?.replace(/\D/g, "") || "30"
+                    error?.errorDetails?.find((e) => e["@type"]?.includes("RetryInfo"))?.retryDelay?.replace(/\D/g, "") || "30"
                 );
                 console.warn(`Gemini quota hit. Retrying in ${retryDelaySec}s...`);
                 await new Promise(res => setTimeout(res, retryDelaySec * 1000));
