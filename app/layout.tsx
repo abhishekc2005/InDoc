@@ -14,7 +14,7 @@ const fontSans = FontSans({
 });
 
 export const metadata: Metadata = {
-  title: "SumaDoc- AI-Powered PDF Summarization  ",
+  title: "InDoc - AI-Powered PDF Summarization",
   description: "Save hours of reading time. Transform lengthy PDFs into clear, acccurate summaries in seconds with our advanced AI technology.",
 };
 

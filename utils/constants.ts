@@ -34,12 +34,12 @@ export const pricing_plans = [
 ];
 
 export const DEMO_SUMMARY = '# Internship Completed! 🎉\n' +
-    '- 🔴 Abhishek Yadav successfully completed their software development internship at Techdome, exceeding expectations!\n' +
+    '- 🔴 Abhishek Choudhary successfully completed their software development internship at Appzeto, exceeding expectations!\n' +
     '- 📌  A testament to hard work, dedication, and valuable contributions to the team.\n' +
     '\n' +
     '# Document Details\n' +
     '- 📄 Type: Internship Completion Certificate\n' +
-    '- 👥 For:  Abhishek Yadav, Techdome, Potential Employers\n' +
+    '- 👥 For:  Abhishek Choudhary, Appzeto, Potential Employers\n' +
     '\n' +
     '# Key Highlights\n' +
     '- 🚀 High level of professionalism demonstrated.\n' +
@@ -51,20 +51,20 @@ export const DEMO_SUMMARY = '# Internship Completed! 🎉\n' +
     '\n' +
     '# Main Points\n' +
     "- 🎯  Abhishek's strong work ethic and dedication were key to their success.\n" +
-    "- 🔥  Their contributions significantly supported Techdome's goals.\n" +
+    "- 🔥  Their contributions significantly supported Appzeto's goals.\n" +
     '- 💥  The certificate serves as a powerful endorsement for future endeavors.\n' +
     '\n' +
     '# Pro Tips\n' +
     '- ⭐  Highlight this certificate prominently on your resume and LinkedIn profile.\n' +
     '- 🌟  Use this as a reference point when discussing your internship experience in interviews.\n' +
-    '- ✨  Network with your Techdome contacts for future opportunities.\n' +
+    '- ✨  Network with your  contacts for future opportunities.\n' +
     '\n' +
     '# Key Terms to Know\n' +
     '- 📚 Internship: A temporary work experience for gaining practical skills and experience.\n' +
     '- 🔍 Software Development Engineer Intern I: An entry-level position focused on software development.\n' +
     '\n' +
     '# Bottom Line\n' +
-    '- 🧠 Abhishek Yadav is a highly skilled and dedicated individual ready for the next step in their career.\n'
+    '- 🧠 Abhishek Choudhary is a highly skilled and dedicated individual ready for the next step in their career.\n'
 
 
 // containerVariants.ts
@@ -101,7 +101,7 @@ export const listVariant = {
         opacity: 1,
         x: 0,
         transition: {
-             type: "spring" as const,
+            type: "spring" as const,
             stiffness: 100, // ✅ spelling corrected
         },
     },
@@ -109,12 +109,12 @@ export const listVariant = {
 
 
 export const buttonVariants = {
-  hover: {
-    scale: 1.05,
-    transition: {
-      type: "spring",
-      stiffness: 300,
-      damping: 20,
+    hover: {
+        scale: 1.05,
+        transition: {
+            type: "spring",
+            stiffness: 300,
+            damping: 20,
+        },
     },
-  },
 };

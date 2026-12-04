@@ -1,4 +1,4 @@
-# 📄 InDoc (SumoDoc) — End-to-End AI-Powered PDF Summarizer SaaS
+# 📄 InDoc — End-to-End AI-Powered PDF Summarizer SaaS
 
 > **Transform dense, lengthy PDF documents into bite-sized, structured, viral-style summaries with dual-engine AI resilience, interactive card viewers, Stripe subscription tiers, and serverless scalability.**
 
@@ -25,7 +25,7 @@
 
 ## 1. Executive Summary & Overview
 
-**InDoc** (also known as **SumoDoc**) is a full-stack, production-grade Software-as-a-Service (SaaS) web application built to solve information overload. Reading 50+ page PDFs, academic papers, contracts, technical reports, or slides is time-consuming. 
+**In Doc** is a full-stack, production-grade Software-as-a-Service (SaaS) web application built to solve information overload. Reading 50+ page PDFs, academic papers, contracts, technical reports, or slides is time-consuming. 
 
 InDoc allows users to:
 1. Upload PDF files securely up to **32MB**.
@@ -441,7 +441,7 @@ NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/Abhishek9503/SumoDoc.git
+git clone https://github.com/abhishekc2005/InDoc.git
 cd InDoc
 ```
 
