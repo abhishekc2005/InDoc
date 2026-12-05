@@ -5,7 +5,7 @@ export const pricing_plans = [
     {
         name: "Basic",
         description: "Perfect for occasional use",
-        price: 7,
+        price: 199,
         items: [
             "5 PDF summaries per month",
             "Standard processing speed",
@@ -19,7 +19,7 @@ export const pricing_plans = [
 
         name: "Pro",
         description: "For professionals and teams",
-        price: 21,
+        price: 299,
         items: [
             "Unlimited PDF summaries",
             "Priority processing",
