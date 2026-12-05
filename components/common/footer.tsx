@@ -1,7 +1,7 @@
 export default function Header(){
     return(
        <footer>
-        THis is Footer
+        This is Footer
        </footer>
     )
 }

@@ -5,21 +5,21 @@ export const pricing_plans = [
     {
         name: "Basic",
         description: "Perfect for occasional use",
-        price: 9,
+        price: 7,
         items: [
             "5 PDF summaries per month",
             "Standard processing speed",
             "Email support"
         ],
         id: 'basic',
-        paymentLink: true ? "https://buy.stripe.com/test_7sY6oJ8rnaeub3tbyodwc00" : "",
-        priceId: isDev ? "price_1RZEHASGSW3LeVdxShueARjo" : "",
+        paymentLink: true ? "https://buy.stripe.com/test_00wdRa0em0tWccm5QUd3i00" : "",
+        priceId: isDev ? "price_1UjE8eJCeGtwwfYwiudkzZj2" : "",
     },
     {
 
         name: "Pro",
         description: "For professionals and teams",
-        price: 17,
+        price: 21,
         items: [
             "Unlimited PDF summaries",
             "Priority processing",
@@ -27,8 +27,8 @@ export const pricing_plans = [
             "Markdown Export"
         ],
         id: 'pro',
-        paymentLink: true ? "https://buy.stripe.com/test_3cI00l0YV9aq8Vl0TKdwc01" : "",
-        priceId: isDev ? "price_1RZELJSGSW3LeVdxcbIel4G8" : "",
+        paymentLink: true ? "https://buy.stripe.com/test_fZu28s5yGgsU4JU0wAd3i01" : "",
+        priceId: isDev ? "price_1UjECyJCeGtwwfYw2l4MGc5F" : "",
 
     }
 ];
