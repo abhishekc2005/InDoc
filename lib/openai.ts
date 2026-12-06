@@ -26,10 +26,10 @@ export async function generateSummaryFromOpenAi(pdfText: string) {
             });
 
             console.log("✅ OpenAI success:", completion.choices[0].message);
-            return completion.choices[0].message;
+            return completion.choices[0].message.content ?? "";
         } catch (error: unknown) {
-            const err = error as { status?: number };
-            if (err?.status === 429 && attempt < maxRetries - 1) {
+            const err = error as { status?: number; code?: string };
+            if (err?.status === 429 && err?.code !== 'insufficient_quota' && attempt < maxRetries - 1) {
                 // Exponential backoff with jitter
                 const baseDelay = 1000; // 1 second
                 const delay = baseDelay * 2 ** attempt + Math.floor(Math.random() * 500); // Add jitter

@@ -11,7 +11,7 @@ export async function GET() {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
         }
 
-        const limitInfo = await hasReachedUploadLimit(user.id);
+        const limitInfo = await hasReachedUploadLimit(user.id, user.emailAddresses?.[0]?.emailAddress);
 
         return NextResponse.json(limitInfo);
     } catch (error) {

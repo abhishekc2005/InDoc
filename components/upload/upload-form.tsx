@@ -82,7 +82,13 @@ function UploadForm() {
 
       //parse teh pdf using lang chain
       const result = await generatePdfSummary(resp)
-      const { data = null } = result || {};
+      const { data = null, message = null } = result || {};
+      if (!data) {
+        toast.error(message ?? "Failed to generate summary")
+        setIsloading(false)
+        return
+      }
+
       if (data) {
         toast.success(`Uploading this: ${file.name}`)
         formRef.current?.reset();
@@ -90,7 +96,7 @@ function UploadForm() {
         console.log("This is data after parsign the data ", data)
 
         if (data) {
-          let storeResult: { data?: { id?: string } | null } | undefined;
+          let storeResult: { data?: { id?: string } | null; message?: string } | undefined;
           toast("Saving PDF. Hold On")
           //save summary to db
 
@@ -103,11 +109,12 @@ function UploadForm() {
             })
           }
 
-          toast.success("Summary Generated");
-          formRef.current?.reset();
-
           if (storeResult?.data?.id) {
+            toast.success("Summary Generated");
+            formRef.current?.reset();
             router.push(`/summaries/${storeResult.data.id}`);
+          } else {
+            toast.error(storeResult?.message ?? "Failed to save PDF summary");
           }
 
         }

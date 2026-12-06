@@ -93,7 +93,7 @@ export default function UploadLimitDisplay({ className }: UploadLimitDisplayProp
 
                     if (planResponse.ok) {
                         const { priceId } = await planResponse.json();
-                        const plan = pricing_plans.find((p) => p.id === priceId);
+                        const plan = pricing_plans.find((p) => p.priceId === priceId || p.id === priceId);
                         if (plan) {
                             setPlanName(plan.name);
                         } else {

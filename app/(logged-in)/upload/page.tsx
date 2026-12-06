@@ -17,8 +17,9 @@ export default async function Page() {
         redirect('/sign-in')
     }
     const userId = user?.id
+    const email = user?.emailAddresses?.[0]?.emailAddress
 
-    const { hasReachedLimit } = await hasReachedUploadLimit(userId)
+    const { hasReachedLimit } = await hasReachedUploadLimit(userId, email)
 
     if (hasReachedLimit) {
         redirect('/dashboard');

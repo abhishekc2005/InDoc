@@ -1,5 +1,4 @@
 import { spring } from "motion/react";
-import { isDev } from "./helper";
 
 export const pricing_plans = [
     {
@@ -12,8 +11,8 @@ export const pricing_plans = [
             "Email support"
         ],
         id: 'basic',
-        paymentLink: true ? "https://buy.stripe.com/test_00wdRa0em0tWccm5QUd3i00" : "",
-        priceId: isDev ? "price_1UjE8eJCeGtwwfYwiudkzZj2" : "",
+        paymentLink: "https://buy.stripe.com/test_00wdRa0em0tWccm5QUd3i00",
+        priceId: "price_1UjE8eJCeGtwwfYwiudkzZj2",
     },
     {
 
@@ -27,8 +26,8 @@ export const pricing_plans = [
             "Markdown Export"
         ],
         id: 'pro',
-        paymentLink: true ? "https://buy.stripe.com/test_fZu28s5yGgsU4JU0wAd3i01" : "",
-        priceId: isDev ? "price_1UjECyJCeGtwwfYw2l4MGc5F" : "",
+        paymentLink: "https://buy.stripe.com/test_fZu28s5yGgsU4JU0wAd3i01",
+        priceId: "price_1UjECyJCeGtwwfYw2l4MGc5F",
 
     }
 ];

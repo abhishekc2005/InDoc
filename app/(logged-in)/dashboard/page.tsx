@@ -18,11 +18,12 @@ export default async function DashboardPage() {
 
     if (!user?.id) return redirect('/sign-in');
     const userId = user?.id;
+    const email = user?.emailAddresses?.[0]?.emailAddress;
     const summaries = await getSummaries(userId);
 
 
 
-    const { hasReachedLimit } = await hasReachedUploadLimit(userId);
+    const { hasReachedLimit } = await hasReachedUploadLimit(userId, email);
 
 
 

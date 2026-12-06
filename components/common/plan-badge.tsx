@@ -34,7 +34,7 @@ export default function PlanBadge() {
 
                 if (response.ok) {
                     const { priceId } = await response.json();
-                    const plan = pricing_plans.find((p) => p.id === priceId);
+                    const plan = pricing_plans.find((p) => p.priceId === priceId || p.id === priceId);
                     if (plan) {
                         setPlanName(plan.name);
                     }

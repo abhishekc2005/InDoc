@@ -48,18 +48,12 @@ export async function generatePdfSummary(resp: any[]) {
             summary = await generateSummaryFromOpenAi(pdfText)
             console.log("This is summary from open ai  ", summary)
         } catch (error) {
-            console.log(error)
-            //call gemini
-            if (error instanceof Error && error.message === 'RATE_LIMIT_EXCEED') {
-                try {
-                    summary = await generateSummaryFromGemini(pdfText)
-                    // console.log("Thisi shte summary from genmin ", summary)
-                } catch (geminiError) {
-                    console.error('Gemini API faild after OpenAi quota exceed',
-                        geminiError
-                    );
-                    throw new Error("Failed to generate summary with available AI providers")
-                }
+            console.warn("OpenAI failed, falling back to Gemini:", error)
+            try {
+                summary = await generateSummaryFromGemini(pdfText)
+            } catch (geminiError) {
+                console.error('Gemini API failed after OpenAI fallback', geminiError);
+                throw new Error("Failed to generate summary with available AI providers")
             }
         }
 
@@ -171,9 +165,10 @@ export async function storePdfSummaryction({ fileUrl, summary, title, fileName }
 
     // revalidatePath our cache
     revalidatePath(`/summaries/${savedSummary.id}`)
-
+    revalidatePath('/dashboard')
 
     return {
+        success: true,
         sucess: true,
         message: "PDF summary saved sucessfully",
         data: {
