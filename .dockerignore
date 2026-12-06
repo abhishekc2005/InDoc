@@ -1,0 +1,44 @@
+# Dependencies & build output
+node_modules
+.next
+out
+build
+coverage
+.nyc_output
+*.tsbuildinfo
+
+# Version control & local metadata
+.git
+.gitignore
+.clerk
+.vercel
+
+# Environment & secret files (never bake secrets into image layers)
+.env
+.env.*
+!.env.example
+*.pem
+
+# Logs & temporary files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.log
+tmp
+temp
+
+# IDE & OS files
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Documentation & Docker meta
+README.md
+DOCKER.md
+Dockerfile
+Dockerfile.dev
+docker-compose.yml
+docker-compose.dev.yml
+.dockerignore

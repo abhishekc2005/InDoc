@@ -1,11 +1,15 @@
 import { SUMMARY_SYSTEM_PROMPT } from '@/utils/prompts';
 import OpenAI from 'openai';
 
-const openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY
-});
-
 export async function generateSummaryFromOpenAi(pdfText: string) {
+    const apiKey = process.env.OPENAI_API_KEY;
+    if (!apiKey) {
+        throw new Error('OPENAI_API_KEY is not configured');
+    }
+
+    const openai = new OpenAI({
+        apiKey
+    });
     const messages: OpenAI.Chat.Completions.ChatCompletionMessageParam[] = [
         { role: 'system', content: SUMMARY_SYSTEM_PROMPT },
         {

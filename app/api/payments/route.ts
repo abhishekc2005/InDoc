@@ -2,9 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 
 import Stripe from "stripe"
 import { handleCheckoutSessionCompleted, handleCheckoutSessionDeleted } from "../../../lib/payments";
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
 export const POST = async (req: NextRequest) => {
+    const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
+    if (!stripeSecretKey) {
+        return NextResponse.json({ error: "Stripe secret key is not configured" }, { status: 500 });
+    }
+    const stripe = new Stripe(stripeSecretKey);
 
     const payload = await req.text();
 
