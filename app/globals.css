@@ -114,11 +114,12 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased selection:bg-rose-100 selection:text-rose-900 overflow-x-hidden;
+    @apply bg-background text-foreground font-sans antialiased selection:bg-rose-100 selection:text-rose-900;
+    overflow-x: clip;
   }
 
   a,

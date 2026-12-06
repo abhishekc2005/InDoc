@@ -128,7 +128,7 @@ export function SummaryViewer({
 
             {viewMode === "slides" ? (
                 <>
-                    <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-8 sm:py-8 min-h-[380px] max-h-[540px] scrollbar-hide">
+                    <div className="min-h-[340px] flex-1 px-4 py-6 sm:px-8 sm:py-8">
                         <MotionDiv
                             key={safeIndex}
                             initial={{ opacity: 0, y: 6 }}
