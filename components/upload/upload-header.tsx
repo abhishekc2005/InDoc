@@ -1,35 +1,21 @@
-import { Sparkles } from "lucide-react"
-import { Badge } from "../ui/badge"
-import { MotionDiv } from "../common/motion-wrapper"
-import { itemVariants } from "@/utils/constants"
+import { Sparkles } from "lucide-react";
 
 function UploadHeader() {
     return (
-        <div className="flex flex-col items-center justify-center gap-6 text-center">
-            <MotionDiv
-                variants={itemVariants}
-                className="relative p-[1px] overflow-hidden rounded-full bg-linear-to-r from-rose-200 via-rose-500 to-rose-800 animate-gradient-x group select-none">
-                <Badge variant={"secondary"} className="relative px-6 py-2 text-base font-medium bg-white rounded-full group-hover:bg-blue-300 transition-colors  duration-200">
-                    <Sparkles className="h-6 w-6 mr-2 text-rose-600 animate-pulse" />
-                    <p className=" text-rose-600 text-2xl" >Ai Powered Content Creation</p>
-                </Badge>
-            </MotionDiv>
-            <MotionDiv
-                variants={itemVariants}
-                className="capitalize text-3xl font-bold tracking-tight text-gray-900">                    Start uploading
-                <span className="relative inline-block mx-3">
-                    <span className="relative z-10 px-2">Your PDF's</span>
-                    <span className="absolute inset-0 bg-rose-200/50 -rotate-2 rounded-lg transform -skew-y-1 " aria-hidden='true'></span>
-                </span>
-            </MotionDiv>
-
-            <MotionDiv
-            variants={itemVariants}
-            className="mt-2 text-lg leading-8 text-gray-600 max-w-2xl">
-                <p>Upload your PDF and let our AI do the magic! ✨</p>
-            </MotionDiv>
+        <div className="flex flex-col gap-2">
+            <div className="inline-flex w-fit items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700">
+                <Sparkles className="h-3.5 w-3.5 text-rose-500" />
+                <span>AI Document Studio</span>
+            </div>
+            <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
+                Upload your PDF
+            </h1>
+            <p className="max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                Drop any PDF document up to 32MB. InDoc extracts the text and generates a
+                structured, slide-by-slide summary you can read, copy, or export.
+            </p>
         </div>
-    )
+    );
 }
 
-export default UploadHeader
+export default UploadHeader;

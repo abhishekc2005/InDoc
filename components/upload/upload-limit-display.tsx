@@ -1,56 +1,46 @@
-'use client'
+'use client';
 
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Crown, Upload, AlertTriangle } from 'lucide-react'
-import { cn } from '@/lib/utils'
-import { useUser } from '@clerk/nextjs'
-import { pricing_plans } from '@/utils/constants'
-import { useEffect, useState } from 'react'
-import Link from 'next/link'
-import { MotionDiv } from '@/components/common/motion-wrapper'
-import { itemVariants } from '@/utils/constants'
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Crown, Upload, AlertTriangle, ArrowRight } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { useUser } from '@clerk/nextjs';
+import { pricing_plans } from '@/utils/constants';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
 
-// Skeleton component
 const UploadLimitSkeleton = ({ className }: { className?: string }) => {
     return (
-        <MotionDiv
-            variants={itemVariants}
-            initial="hidden"
-            animate="visible"
-            className={cn("w-full max-w-xl", className)}
-        >
-            <Card className="shadow-lg border-2 border-gray-200/50">
-                <CardHeader className="pb-3">
-                    <div className="flex items-center gap-2">
-                        <div className="w-5 h-5 bg-gray-200 rounded animate-pulse"></div>
-                        <div className="w-24 h-5 bg-gray-200 rounded animate-pulse"></div>
-                    </div>
-                </CardHeader>
-                <CardContent className="space-y-4">
+        <Card className={cn("w-full rounded-2xl border border-slate-200/90 bg-white shadow-2xs", className)}>
+            <CardHeader className="pb-3">
+                <div className="h-5 w-32 animate-pulse rounded bg-slate-200" />
+            </CardHeader>
+            <CardContent className="space-y-4">
+                <div className="flex items-center justify-between">
+                    <div className="h-4 w-24 animate-pulse rounded bg-slate-100" />
+                    <div className="h-6 w-20 animate-pulse rounded-full bg-slate-100" />
+                </div>
+                <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                        <div className="w-20 h-4 bg-gray-200 rounded animate-pulse"></div>
-                        <div className="w-16 h-6 bg-gray-200 rounded-full animate-pulse"></div>
+                        <div className="h-4 w-24 animate-pulse rounded bg-slate-100" />
+                        <div className="h-4 w-14 animate-pulse rounded bg-slate-100" />
                     </div>
-                    <div className="flex items-center justify-between">
-                        <div className="w-24 h-4 bg-gray-200 rounded animate-pulse"></div>
-                        <div className="w-12 h-4 bg-gray-200 rounded animate-pulse"></div>
-                    </div>
-                </CardContent>
-            </Card>
-        </MotionDiv>
-    )
-}
+                    <div className="h-2 w-full animate-pulse rounded-full bg-slate-100" />
+                </div>
+            </CardContent>
+        </Card>
+    );
+};
 
 interface UploadLimitDisplayProps {
-    className?: string
+    className?: string;
 }
 
 interface LimitInfo {
-    hasReachedLimit: boolean
-    uploadLimit: number
-    uploadCount: number
+    hasReachedLimit: boolean;
+    uploadLimit: number;
+    uploadCount: number;
 }
 
 export default function UploadLimitDisplay({ className }: UploadLimitDisplayProps) {
@@ -67,7 +57,6 @@ export default function UploadLimitDisplay({ className }: UploadLimitDisplayProp
             }
 
             try {
-                // Fetch upload limit info
                 const limitResponse = await fetch('/api/upload-limit', {
                     method: 'GET',
                     headers: {
@@ -80,7 +69,6 @@ export default function UploadLimitDisplay({ className }: UploadLimitDisplayProp
                     setLimitInfo(limitData);
                 }
 
-                // Fetch plan info
                 const email = user.emailAddresses?.[0]?.emailAddress;
                 if (email) {
                     const planResponse = await fetch('/api/user/plan', {
@@ -93,12 +81,10 @@ export default function UploadLimitDisplay({ className }: UploadLimitDisplayProp
 
                     if (planResponse.ok) {
                         const { priceId } = await planResponse.json();
-                        const plan = pricing_plans.find((p) => p.priceId === priceId || p.id === priceId);
-                        if (plan) {
-                            setPlanName(plan.name);
-                        } else {
-                            setPlanName('Basic Plan');
-                        }
+                        const plan = pricing_plans.find(
+                            (p) => p.priceId === priceId || p.id === priceId
+                        );
+                        setPlanName(plan ? `${plan.name} Plan` : 'Basic Plan');
                     }
                 }
             } catch (error) {
@@ -118,79 +104,80 @@ export default function UploadLimitDisplay({ className }: UploadLimitDisplayProp
     }
 
     const hasReachedLimit = limitInfo.hasReachedLimit;
+    const usagePercent = Math.min(
+        100,
+        Math.round(
+            (Number(limitInfo.uploadCount) / Math.max(limitInfo.uploadLimit, 1)) * 100
+        )
+    );
 
     return (
-        <MotionDiv
-            variants={itemVariants}
-            initial="hidden"
-            animate="visible"
-            whileHover={{ scale: 1.02, y: -2 }}
-            transition={{ duration: 0.2 }}
+        <Card
+            className={cn(
+                "w-full rounded-2xl border border-slate-200/90 bg-white shadow-2xs",
+                className
+            )}
         >
-            <Card className={cn("w-full max-w-3xl shadow-lg border-2 border-gray-200/50 hover:border-rose-200 transition-all duration-300", className)}>
-                <CardHeader className="pb-3">
-                    <MotionDiv
-                        variants={itemVariants}
-                        className="flex items-center gap-2"
-                    >
-                        <CardTitle className="flex items-center gap-2 text-lg">
-                            <Upload className="w-5 h-5 text-rose-500" />
-                            Upload Status
-                        </CardTitle>
-                    </MotionDiv>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                    <MotionDiv
-                        variants={itemVariants}
-                        className="flex items-center justify-between"
-                    >
-                        <span className="text-sm text-gray-600">Current Plan:</span>
-                        <Badge variant="secondary" className="flex items-center gap-1">
-                            <Crown className="w-3 h-3" />
-                            {planName}
-                        </Badge>
-                    </MotionDiv>
+            <CardHeader className="pb-3">
+                <CardTitle className="flex items-center gap-2 text-base font-bold text-slate-950">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
+                        <Upload className="h-4 w-4" />
+                    </span>
+                    <span>Upload Status</span>
+                </CardTitle>
+            </CardHeader>
 
-                    <MotionDiv
-                        variants={itemVariants}
-                        className="flex items-center justify-between"
+            <CardContent className="space-y-4">
+                <div className="flex items-center justify-between">
+                    <span className="text-sm text-slate-600">Current Plan</span>
+                    <Badge
+                        variant="secondary"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800"
                     >
-                        <span className="text-sm text-gray-600">Uploads Used:</span>
-                        <span className="font-medium">
+                        <Crown className="h-3 w-3 text-amber-600" />
+                        {planName}
+                    </Badge>
+                </div>
+
+                <div className="space-y-2">
+                    <div className="flex items-center justify-between text-sm">
+                        <span className="text-slate-600">Uploads Used</span>
+                        <span className="font-mono font-semibold text-slate-900">
                             {limitInfo.uploadCount} / {limitInfo.uploadLimit}
                         </span>
-                    </MotionDiv>
+                    </div>
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                        <div
+                            className={cn(
+                                "h-full rounded-full transition-all duration-300",
+                                hasReachedLimit ? "bg-rose-600" : "bg-emerald-500"
+                            )}
+                            style={{ width: `${usagePercent}%` }}
+                        />
+                    </div>
+                </div>
 
-                    {hasReachedLimit && (
-                        <MotionDiv
-                            variants={itemVariants}
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ delay: 0.2 }}
-                            className="flex items-center gap-2 p-3 bg-red-50 border border-red-200 rounded-lg"
+                {hasReachedLimit && (
+                    <div className="space-y-3 pt-1">
+                        <div className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">
+                            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+                            <span>
+                                You&apos;ve reached your upload limit. Upgrade to Pro to
+                                continue summarizing PDFs.
+                            </span>
+                        </div>
+                        <Button
+                            asChild
+                            className="w-full rounded-xl bg-rose-600 text-white hover:bg-rose-700"
                         >
-                            <AlertTriangle className="w-4 h-4 text-red-600" />
-                            <div className="text-sm text-red-800">
-                                You've reached your upload limit for this month.
-                            </div>
-                        </MotionDiv>
-                    )}
-
-                    {hasReachedLimit && (
-                        <MotionDiv
-                            variants={itemVariants}
-                            whileHover={{ scale: 1.05, y: -2 }}
-                            whileTap={{ scale: 0.95 }}
-                        >
-                            <Link href="/#pricing">
-                                <Button className="w-full bg-gradient-to-r from-rose-500 to-rose-700 hover:from-rose-600 hover:to-rose-800 transition-all duration-300">
-                                    Upgrade Plan
-                                </Button>
+                            <Link href="/#pricing" className="inline-flex items-center gap-1.5">
+                                <span>Upgrade Plan</span>
+                                <ArrowRight className="h-4 w-4" />
                             </Link>
-                        </MotionDiv>
-                    )}
-                </CardContent>
-            </Card>
-        </MotionDiv>
-    )
+                        </Button>
+                    </div>
+                )}
+            </CardContent>
+        </Card>
+    );
 }

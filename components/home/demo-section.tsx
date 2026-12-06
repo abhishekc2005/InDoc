@@ -1,61 +1,46 @@
-import { Pizza } from "lucide-react";
-import { MotionDiv, MotionH3 } from "../common/motion-wrapper";
 import { SummaryViewer } from "../summaries/summary-detail/summary-viewer";
 import { DEMO_SUMMARY } from "@/utils/constants";
+import { MotionDiv } from "../common/motion-wrapper";
+import { Sparkles } from "lucide-react";
 
 export default function DemoSection() {
     return (
-        <section className="relative">
-            <div className="py-12 lg:py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 lg:pt-12">
-
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 -z-10 transform-gpu overflow-hidden blur-3xl"
-                >
-                    <div
-                        className="relative left-[calc(50%+3rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 bg-linear-to-br from-emerald-500 via-teal-500 to-cyan-500 opacity-30 sm:left-[calc(50%+36rem)] sm:w-[72.1875rem]"
-                        style={{
-                            clipPath:
-                                "polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)",
-                        }}
-                    />
+        <section className="relative py-16 sm:py-24">
+            <div className="container mx-auto max-w-5xl">
+                <div className="mx-auto mb-10 max-w-2xl text-center">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-600 shadow-2xs">
+                        <Sparkles className="h-3.5 w-3.5 text-rose-500" />
+                        Interactive Preview
+                    </span>
+                    <h2 className="mt-4 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl lg:text-4xl">
+                        See how InDoc turns a PDF into structured clarity
+                    </h2>
+                    <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+                        Explore a real summary output below. Switch between slide-by-slide
+                        navigation and full-document reading mode.
+                    </p>
                 </div>
 
-                <div className="flex flex-col items-center text-center space-y-4">
-                    <MotionDiv
-                        initial={{ y: 20, opacity: 0 }}
-                        whileInView={{ y: 0, opacity: 1 }}
-                        transition={{ duration: 0.5, delay: 0.2 }}
-                        className="">
-                        <Pizza
-                            className="w-6 h-6 text-rose-500" />
-                    </MotionDiv>
-                    <div className="text-center mb-6">
-                        <MotionH3
-                            initial={{ y: 20, opacity: 0 }}
-                            whileInView={{ y: 0, opacity: 1 }}
-                            transition={{ duration: 0.5, delay: 0.2 }}
-                            className="font-bold text-3xl max-w-3xl mx-auto px-4 sm:px-6"
-                        >
-                            Watch how InDoc transforms{" "}
-                            <span className="bg-linear-to-r from-rose-500 to-rose-700 bg-clip-text text-transparent">
-                                this PDF{" "}
-                            </span>{" "}
-                            into an easy-to-read summary!
-                        </MotionH3>
-                    </div>
-                </div>
-
-
-
-            </div>
-
-            <div className="flex justify-center items-center px-2 sm:px-4 lg:px-6">
                 <MotionDiv
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    transition={{ duration: 0.5 }}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-80px" }}
+                    transition={{ duration: 0.45 }}
+                    className="mx-auto max-w-4xl overflow-hidden rounded-3xl border border-slate-200/90 bg-slate-100/70 p-2 shadow-2xl shadow-slate-900/5 sm:p-3"
                 >
+                    {/* Subtle window bar */}
+                    <div className="mb-2 flex items-center justify-between rounded-xl bg-white/80 px-4 py-2 text-xs text-slate-500">
+                        <div className="flex items-center gap-1.5" aria-hidden="true">
+                            <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                            <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                            <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                        </div>
+                        <span className="font-mono text-[11px] text-slate-500">
+                            InDoc Reader — Sample Certificate Summary
+                        </span>
+                        <span className="w-10" aria-hidden="true" />
+                    </div>
+
                     <SummaryViewer summary={DEMO_SUMMARY} />
                 </MotionDiv>
             </div>

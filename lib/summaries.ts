@@ -51,7 +51,7 @@ export async function getUserUploadCount(userId: string) {
     try {
 
         const [result] = await sql`SELECT COUNT(*)  as count from pdf_summaries where user_id = ${userId}`;
-        console.log("THis si suplaod cout", result?.count)
+        console.log("THis si s cout", result?.count)
         return result?.count || 0;
     } catch (error) {
         console.error("Error fetching user upload coutn:", error)

@@ -1,59 +1,56 @@
-'use client'
+'use client';
 
-export const parseSection = (section: string): { title: string; points: string[] } => {
+export const parseSection = (
+    section: string
+): { title: string; points: string[] } => {
     const [title, ...content] = section.split('\n');
 
-    const cleanTitle = title.startsWith("#") ? title.substring(1).trim() : title.trim()
+    const cleanTitle = title.startsWith('#')
+        ? title.replace(/^#+\s*/, '').trim()
+        : title.trim();
 
     const points: string[] = [];
-
-    let currentPoint = "";
+    let currentPoint = '';
 
     content.forEach((line) => {
         const trimmedLine = line.trim();
-        if (trimmedLine.startsWith("-")) {
-            if (currentPoint) points.push(currentPoint.trim())
+        if (/^[-•*]\s+/.test(trimmedLine) || /^\d+\.\s+/.test(trimmedLine)) {
+            if (currentPoint) points.push(currentPoint.trim());
             currentPoint = trimmedLine;
-        }
-        else if (!trimmedLine) {
+        } else if (!trimmedLine) {
             if (currentPoint) points.push(currentPoint.trim());
             currentPoint = '';
-        }
-        else {
-            currentPoint += " " + trimmedLine;
+        } else {
+            currentPoint += (currentPoint ? ' ' : '') + trimmedLine;
         }
     });
 
     if (currentPoint) points.push(currentPoint.trim());
 
-
     return {
         title: cleanTitle,
         points: points.filter(
-            (point) => point && !point.startsWith('#') && !point.startsWith("[Choose")
+            (point) =>
+                point && !point.startsWith('#') && !point.startsWith('[Choose')
         ),
     };
-}
-
-
-
+};
 
 export function parsePoint(point: string) {
-    const isNumbered = /^\d+\./.test(point);
-    const isMainPoint = /^•/.test(point);
-    // Replace the Unicode property escape with a simpler emoji detection
-    const emojiRegex = /[\u{1F300}-\u{1F9FF}]|[\u{2600}-\u{26FF}]/u;
+    const isNumbered = /^\d+\.\s*/.test(point);
+    const isMainPoint = /^[-•*]\s+/.test(point);
+    const emojiRegex = /[\u{1F300}-\u{1FAFF}]|[\u{2600}-\u{27BF}]/u;
     const hasEmoji = emojiRegex.test(point);
     const isEmpty = !point.trim();
 
     return { isNumbered, isMainPoint, hasEmoji, isEmpty };
 }
 
-
 export function parseEmojiPoint(content: string) {
-    const cleanContent = content.replace(/^•\s*/, '').trim();
-    // Use a simple emoji regex for the first character
-    const matches = cleanContent.match(/^([\p{Emoji}\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}]+)?\s*(.*)$/u);
+    const cleanContent = content.replace(/^[-•*]\s*/, '').trim();
+    const matches = cleanContent.match(
+        /^([\p{Extended_Pictographic}\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]+)\s*(.*)$/u
+    );
     if (!matches) return { emoji: '', text: cleanContent };
     const emoji = matches[1] || '';
     const text = matches[2] || cleanContent;

@@ -1,8 +1,8 @@
-'use client'
+'use client';
+
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "../../ui/button";
 import { cn } from "@/lib/utils";
-
 
 export function NavigationControls({
     currentSection,
@@ -18,56 +18,51 @@ export function NavigationControls({
     onSectionSelect: (index: number) => void;
 }) {
     return (
-        <div className="absolute bottom-0 left-0 right-0 p-4 bg-background/80 backdrop-blur-xs border-t border-rose-500/10">
-            <div className="flex justify-between items-center">
+        <div className="border-t border-slate-100 bg-white/95 px-4 py-3 backdrop-blur-xs sm:px-6">
+            <div className="flex items-center justify-between gap-3">
                 <Button
-                    variant="ghost"
-                    size="icon"
+                    type="button"
+                    variant="outline"
+                    size="sm"
                     onClick={() => {
-                        if (currentSection > 0) {
-                            onPrevious();
-                        }
+                        if (currentSection > 0) onPrevious();
                     }}
                     disabled={currentSection === 0}
-                    className={cn(
-                        'rounded-full w-12 h-12 transition-all duration-200 bg-gradient-to-br from-rose-500 to-rose-600 backdrop-blur-xs border border-rose-500/10',
-                        currentSection === 0 ? 'opacity-50' : 'hover:bg-rose-500/20'
-                    )}
+                    aria-label="Previous section"
+                    className="h-9 gap-1.5 rounded-lg border-slate-200 px-3 text-slate-700 hover:bg-slate-50 hover:text-slate-950 disabled:opacity-40"
                 >
-
-                    <ChevronLeft className="h-6 w-6" />
+                    <ChevronLeft className="h-4 w-4" />
+                    <span className="hidden sm:inline">Previous</span>
                 </Button>
 
-                <div className="flex gap-2">
+                <div className="flex items-center gap-1.5">
                     {Array.from({ length: totalSections }).map((_, index) => (
                         <button
                             key={index}
                             type="button"
                             onClick={() => onSectionSelect(index)}
-                            className={cn(
-                                'w-2 h-2 rounded-full transition-all duration-300',
-                                currentSection === index
-                                    ? 'bg-gradient-to-r from-rose-500 to-rose-600'
-                                    : 'bg-rose-500/20 hover:bg-rose-500/30'
-                            )}
                             aria-label={`Go to section ${index + 1}`}
+                            aria-current={currentSection === index ? "step" : undefined}
+                            className={cn(
+                                "h-2 rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/40",
+                                currentSection === index
+                                    ? "w-6 bg-rose-600"
+                                    : "w-2 bg-slate-200 hover:bg-slate-300"
+                            )}
                         />
                     ))}
                 </div>
 
                 <Button
-                    variant="ghost"
-                    size="icon"
+                    type="button"
+                    size="sm"
                     onClick={onNext}
-                    disabled={currentSection === totalSections - 1}
-                    className={cn(
-                        'rounded-full w-12 h-12 transition-all duration-200 bg-linear-to-br from-rose-500 to-rose-600 backdrop-blur-xs border border-rose-500/10',
-                        currentSection === totalSections - 1
-                            ? 'opacity-50'
-                            : 'hover:bg-rose-500/20'
-                    )}
+                    disabled={currentSection >= totalSections - 1}
+                    aria-label="Next section"
+                    className="h-9 gap-1.5 rounded-lg bg-slate-900 px-3 text-white hover:bg-slate-800 disabled:opacity-40"
                 >
-                    <ChevronRight className="h-6 w-6" />
+                    <span className="hidden sm:inline">Next</span>
+                    <ChevronRight className="h-4 w-4" />
                 </Button>
             </div>
         </div>

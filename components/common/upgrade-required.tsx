@@ -1,72 +1,89 @@
-'use client'
+'use client';
 
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Crown, Sparkles } from 'lucide-react';
 import BgGradient from './bg-gradient';
 import { Button } from '@/components/ui/button';
-import { MotionDiv, MotionH1, MotionP } from './motion-wrapper';
+import { MotionDiv } from './motion-wrapper';
 import { containerVariants, itemVariants } from '@/utils/constants';
 import { useUser } from '@clerk/nextjs';
+import Link from 'next/link';
 
 export default function UpgradeRequired() {
     const { isSignedIn } = useUser();
 
-    const handleUpgradeClick = () => {
-        if (!isSignedIn) {
-            // Redirect to sign-in if not signed in
-            window.location.href = '/sign-in';
-            return;
-        }
-        // If signed in, go to pricing section
-        window.location.href = '/#pricing';
-    };
-
     return (
-        <div className="relative min-h-[50vh]">
-            <BgGradient className="from-rose-100 via-rose-50 to-white" />
+        <div className="relative flex min-h-[calc(100vh-4rem)] items-center justify-center bg-slate-50/70 py-16">
+            <BgGradient className="opacity-50" />
             <MotionDiv
                 variants={containerVariants}
                 initial="hidden"
                 animate="visible"
-                className="container px-8 py-16">
-                <div className="flex flex-col items-center justify-center gap-8 text-center max-w-2xl mx-auto">
-                    <MotionDiv
-                        variants={itemVariants}
-                        className="flex items-center gap-2 text-rose-500">
-                        <Sparkles className="w-6 h-6" />
-                        <span className="text-sm font-medium uppercase tracking-wider">
-                            Premium Feature
+                className="container mx-auto max-w-xl"
+            >
+                <div className="rounded-3xl border border-slate-200/90 bg-white p-8 text-center shadow-xl shadow-slate-900/5 sm:p-10">
+                    <MotionDiv variants={itemVariants} className="flex justify-center">
+                        <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-rose-100 bg-rose-50 text-rose-600">
+                            <Crown className="h-6 w-6" />
                         </span>
                     </MotionDiv>
 
-                    <MotionH1
-                        variants={itemVariants}
-                        className='text-4xl font-bold tracking-tight bg-linear-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent'>
-                        {isSignedIn ? 'Subscription Required' : 'Sign In Required'}
-                    </MotionH1>
+                    <MotionDiv variants={itemVariants} className="mt-4">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-rose-700">
+                            <Sparkles className="h-3 w-3" />
+                            <span>Subscription Required</span>
+                        </span>
+                    </MotionDiv>
 
-                    <MotionP
-                        variants={itemVariants}
-                        className='text-lg leading-8 text-gray-600 border-2 border-rose-200 bg-white/50 backdrop-blur-sm rounded-lg p-6'>
-                        {isSignedIn
-                            ? 'You need to upgrade to the Basic Plan or the Pro Plan to access this feature 💖'
-                            : 'Please sign in to your account and upgrade to access this premium feature 💖'
-                        }
-                    </MotionP>
+                    <MotionDiv variants={itemVariants}>
+                        <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
+                            {isSignedIn
+                                ? 'Unlock your InDoc workspace'
+                                : 'Sign in to access InDoc'}
+                        </h1>
+                        <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+                            {isSignedIn
+                                ? 'Choose the Basic or Pro plan to upload PDFs, generate structured AI summaries, and save them to your dashboard.'
+                                : 'Please sign in to your account and choose a plan to access PDF summarization.'}
+                        </p>
+                    </MotionDiv>
 
                     <MotionDiv
                         variants={itemVariants}
-                        whileHover={{ scale: 1.05, y: -2 }}
+                        className="mt-6 space-y-2.5 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 text-left text-xs text-slate-700 sm:text-sm"
                     >
+                        <div className="flex items-center gap-2">
+                            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
+                            <span>Upload PDFs up to 32MB with LangChain parsing</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
+                            <span>Interactive slide &amp; full-read summary viewer</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
+                            <span>One-click clipboard copy &amp; file download</span>
+                        </div>
+                    </MotionDiv>
+
+                    <MotionDiv variants={itemVariants} className="mt-7">
                         <Button
-                            onClick={handleUpgradeClick}
-                            className='bg-gradient-to-r from-rose-500 to-rose-700 hover:from-rose-600 hover:to-rose-800 text-white'>
-                            {isSignedIn ? 'View Pricing Plans' : 'Sign In to Continue'}
-                            <ArrowRight className='w-4 h-4 ml-2' />
+                            asChild
+                            size="lg"
+                            className="h-11 w-full rounded-xl bg-rose-600 text-sm font-semibold text-white shadow-sm shadow-rose-500/20 hover:bg-rose-700"
+                        >
+                            <Link
+                                href={isSignedIn ? '/#pricing' : '/sign-in'}
+                                className="inline-flex items-center justify-center gap-2"
+                            >
+                                <span>
+                                    {isSignedIn ? 'View Pricing Plans' : 'Sign In to Continue'}
+                                </span>
+                                <ArrowRight className="h-4 w-4" />
+                            </Link>
                         </Button>
                     </MotionDiv>
                 </div>
             </MotionDiv>
         </div>
-
-    )
+    );
 }

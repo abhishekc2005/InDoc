@@ -1,23 +1,21 @@
 import { cn } from "@/lib/utils";
 
 export default function BgGradient({
-    className
+    className,
 }: {
     className?: string;
 }) {
-
     return (
-
         <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-30"
+            className="pointer-events-none absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-56"
         >
             <div
-                id="gradient-inline"
-                className={cn("relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-linear-to-br from-emerald-500 via-teal-500 to-cyan-500 opacity-20 sm:left-[calc(50%-30rem)] sm:w-[72rem]", className
+                className={cn(
+                    "relative left-1/2 aspect-[1155/678] w-[36rem] -translate-x-1/2 rotate-[20deg] bg-linear-to-tr from-rose-200/45 via-orange-100/35 to-slate-200/40 opacity-70 sm:w-[70rem]",
+                    className
                 )}
             />
         </div>
-
-    )
+    );
 }

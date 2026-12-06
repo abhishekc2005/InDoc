@@ -1,31 +1,38 @@
 import { cn } from "@/lib/utils";
 
-export default function ProgressBar(
-    { sections,
-        currentSection }
-        :
-        {
-            sections: Array<{ title: string; points: string[] }>;
-            currentSection: number
-        }
-) {
-    return <div className="absolute top-0 left-0 right-0 z-20 bg-background/80 backdrop-blur-xs pt-4 pb-2 border-b border-rose-50/10">
-
-
-        <div className="flex px-4 gap-1.5">
-            {sections.map((_, index) => (
-                <div key={index} className="h-1.5 flex-1 rounded-full bg-rose-500/10 overflow-hidden">
-                    <div key={index}
-                        className={cn("h-full bg-linear-to-r    from-gray-500 to-rose-600  rounded-full transition-all duration-500",
-                            index === currentSection ? 'w-full' : currentSection > index ? 'w-full opacity-10' : 'w-0'
-                        )}>
-
-                    </div>
-                </div>
-            ))}
+export default function ProgressBar({
+    sections,
+    currentSection,
+    onSectionSelect,
+}: {
+    sections: Array<{ title: string; points: string[] }>;
+    currentSection: number;
+    onSectionSelect?: (index: number) => void;
+}) {
+    return (
+        <div className="border-b border-slate-100 bg-white/90 px-4 py-3 backdrop-blur-xs sm:px-6">
+            <div className="flex items-center gap-1.5" role="tablist" aria-label="Summary sections">
+                {sections.map((section, index) => (
+                    <button
+                        key={index}
+                        type="button"
+                        onClick={() => onSectionSelect?.(index)}
+                        aria-label={`Jump to ${section.title || `section ${index + 1}`}`}
+                        className="group relative h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200/80 transition-colors hover:bg-slate-300/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/40"
+                    >
+                        <div
+                            className={cn(
+                                "h-full rounded-full transition-all duration-300",
+                                index === currentSection
+                                    ? "w-full bg-linear-to-r from-rose-500 to-rose-600"
+                                    : index < currentSection
+                                      ? "w-full bg-rose-300"
+                                      : "w-0 bg-rose-500"
+                            )}
+                        />
+                    </button>
+                ))}
+            </div>
         </div>
-
-
-
-    </div>
+    );
 }

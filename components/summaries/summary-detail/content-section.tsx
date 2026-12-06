@@ -2,58 +2,75 @@ import { MotionDiv } from "@/components/common/motion-wrapper";
 import { containerVariants, itemVariants } from "@/utils/constants";
 import { parseEmojiPoint, parsePoint } from "@/utils/summary-helper";
 
+const EmojiPoint = ({ point }: { point: string }) => {
+    const { emoji, text } = parseEmojiPoint(point);
 
-const EmojiPoint = ({ point, index }: { point: string; index: number }) => {
-    const { emoji, text } = parseEmojiPoint(point) ?? {};
+    return (
+        <MotionDiv
+            variants={itemVariants}
+            className="group relative rounded-xl border border-slate-200/80 bg-slate-50/60 p-4 transition-all duration-150 hover:border-rose-200/80 hover:bg-white hover:shadow-xs"
+        >
+            <div className="flex items-start gap-3">
+                {emoji && (
+                    <span
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200/70 bg-white text-base shadow-2xs"
+                        aria-hidden="true"
+                    >
+                        {emoji}
+                    </span>
+                )}
+                <p className="pt-0.5 text-sm leading-relaxed text-slate-700 sm:text-base break-words">
+                    {text}
+                </p>
+            </div>
+        </MotionDiv>
+    );
+};
 
-    return <MotionDiv
-    variants={itemVariants}
+const RegularPoint = ({ point }: { point: string }) => {
+    const cleanText = point.replace(/^[-•*]\s*/, "").trim();
+    return (
+        <MotionDiv
+            variants={itemVariants}
+            className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-4 text-sm leading-relaxed text-slate-700 transition-all duration-150 hover:border-slate-300 hover:bg-white sm:text-base break-words"
+        >
+            {cleanText}
+        </MotionDiv>
+    );
+};
 
-    
-    key={`point-${index}`}
-
-        className="group relative bg-linear-to-b from-gray-200/[0.08] to-gray-400/[0.03] p-4 rounded-2xl border-gray-500/10 hover:shadow-lg transition-all"
-    >
-        <div className="absolute inset-0 bg-linear-to-r from-gray-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl" />
-
-        <div className="relative flex items-start gap-3">
-            <span className="text-lg lg:text-xl shrink-0 pt-1">
-                {emoji}
-            </span>
-            <p className="text-lg lg:text-xl text-muted-foreground/90 leading-relaxed">
-                {text}
+const ContentSection = ({
+    points,
+}: {
+    title?: string;
+    points: string[];
+}) => {
+    if (!points || points.length === 0) {
+        return (
+            <p className="rounded-xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-500">
+                No details available for this section.
             </p>
-        </div>
-    </MotionDiv>;
-}
+        );
+    }
 
-const RegularPoint = ({ point, index }: { point: string; index: number }) => {
-    return <MotionDiv variants={itemVariants} key={`point-${index}`} className="group relative bg-linear-to-b from-gray-200/[0.08] to-gray-400/[0.03] p-4 rounded-2xl border-gray-500/10 hover:shadow-lg transition-all">
-        {point}
-    </MotionDiv>
-
-
-}
-
-const ContentSection = ({ points }: { title?: string; points: string[] }) => {
     return (
         <MotionDiv
             variants={containerVariants}
-            key={points.join('')}
+            key={points.join("")}
             initial="hidden"
             animate="visible"
-            exit="exit"
-            className="space-y-4">
+            className="space-y-3"
+        >
             {points.map((point, index) => {
                 const { isMainPoint, hasEmoji } = parsePoint(point);
 
                 if (hasEmoji || isMainPoint) {
-                    return <EmojiPoint key={`point-${index}`} index={index} point={point} />
+                    return <EmojiPoint key={`point-${index}`} point={point} />;
                 }
-                return <RegularPoint key={`point-${index}`} index={index} point={point} />;
+                return <RegularPoint key={`point-${index}`} point={point} />;
             })}
         </MotionDiv>
-    )
-}
+    );
+};
 
-export default ContentSection
+export default ContentSection;
