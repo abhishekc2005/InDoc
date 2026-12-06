@@ -10,6 +10,7 @@ import { User } from "@clerk/nextjs/server";
 
 
 export async function getPriceIdforActiveUser(email: string) {
+    if (!email) return null;
     const sql = await getDBConnection();
 
     const query = await sql`SELECT price_id from users where email = ${email} and status = 'active'`;
@@ -18,6 +19,7 @@ export async function getPriceIdforActiveUser(email: string) {
 
 
 export async function hasActivePlan(email: string) {
+    if (!email) return false;
     const sql = await getDBConnection();
 
     const query = await sql`
@@ -52,7 +54,9 @@ export async function hasReachedUploadLimit(userId: string) {
 }
 
 export async function getSubscriptionStatcus(user: User) {
+    const email = user?.emailAddresses?.[0]?.emailAddress;
+    if (!email) return false;
 
-    const hasSubscription = await hasActivePlan(user?.emailAddresses[0]?.emailAddress)
+    const hasSubscription = await hasActivePlan(email);
     return hasSubscription;
 }

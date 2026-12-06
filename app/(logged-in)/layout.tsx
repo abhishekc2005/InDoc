@@ -15,7 +15,8 @@ export default async function Layout({
         redirect("/sign-in");
     }
 
-    const hasActiveSubscription = await hasActivePlan(user.emailAddresses[0].emailAddress);
+    const email = user.emailAddresses?.[0]?.emailAddress ?? "";
+    const hasActiveSubscription = email ? await hasActivePlan(email) : false;
     console.log("has active plan", hasActiveSubscription);
 
 
