@@ -24,11 +24,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider>
-      <html lang="en">
-        <body
-          className={`${fontSans.variable} font-sans antialiased`}
-        >
+    <html lang="en">
+      <body
+        className={`${fontSans.variable} font-sans antialiased`}
+      ><ClerkProvider>
           <div className="relative flex flex-col min-h-screen ">
             <Toaster />
             <SmoothScrollComponent />
@@ -38,8 +37,7 @@ export default function RootLayout({
             <main className="flex-1"> {children}</main>
             <Footer />
           </div>
-        </body>
-      </html>
-    </ClerkProvider>
+        </ClerkProvider></body>
+    </html>
   );
 }
